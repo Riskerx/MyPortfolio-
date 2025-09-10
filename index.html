@@ -1,469 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Rishikesh Sharma • Portfolio</title>
-  <meta name="description"
-    content="Portfolio of Rishikesh Sharma — B.Tech ECE @ NIT Sikkim. Embedded systems, IoT, and hardware–software integration projects." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b1220;
-      --card: #0f172a;
-      --muted: #94a3b8;
-      --text: #e2e8f0;
-      --primary: #004F90;
-      /* matches your resume primaryColor */
-      --accent: #22d3ee;
-      --ring: 0 0 0 2px var(--accent);
-      --radius: 22px;
-      --max: 1100px;
-    }
+  <meta name="description" content="Portfolio of Rishikesh Sharma — Web Developer & IoT Engineer. HTML, CSS, JS, React, Embedded systems." />
 
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-      }
-    }
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    * {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: smooth
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 400 16px/1.6 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none
-    }
-
-    img {
-      max-width: 100%;
-      display: block
-    }
-
-    /* Layout */
-    .container {
-      max-width: var(--max);
-      margin-inline: auto;
-      padding: 28px 20px
-    }
-
-    header.nav {
-      position: sticky;
-      top: 0;
-      background: rgba(11, 18, 32, .75);
-      backdrop-filter: blur(10px);
-      z-index: 50;
-      border-bottom: 1px solid rgba(148, 163, 184, .15)
-    }
-
-    @media (prefers-color-scheme: light) {
-      header.nav {
-        background: rgba(248, 250, 252, .75);
-      }
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700
-    }
-
-    .brand .dot {
-      width: 10px;
-      height: 10px;
-      background: var(--accent);
-      border-radius: 50%
-    }
-
-    .links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap
-    }
-
-    .links a {
-      padding: 10px 12px;
-      border-radius: 12px;
-      color: var(--muted)
-    }
-
-    .links a:hover {
-      color: var(--text);
-      background: rgba(148, 163, 184, .15)
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-      box-shadow: 0 6px 18px rgba(0, 79, 144, .35)
-    }
-
-    .btn:hover {
-      transform: translateY(-1px)
-    }
-
-    /* Hero */
-    .grid {
-      display: grid;
-      gap: 28px
-    }
-
-    @media(min-width:900px) {
-      .grid {
-        grid-template-columns: 1.2fr .8fr;
-        align-items: center
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(148, 163, 184, .15);
-      border-radius: var(--radius);
-      padding: 28px
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 42px);
-      line-height: 1.2;
-      margin: 0 0 8px
-    }
-
-    .hero p {
-      color: var(--muted);
-      margin: 0 0 18px
-    }
-
-    .tag {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      color: #fff;
-      background: linear-gradient(90deg, var(--primary), #0ea5e9);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600
-    }
-
-    .meta {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px
-    }
-
-    .meta a {
-      color: var(--muted);
-      border: 1px solid rgba(148, 163, 184, .25);
-      padding: 8px 10px;
-      border-radius: 12px
-    }
-
-    .meta a:hover {
-      border-color: var(--accent);
-      color: var(--text)
-    }
-
-    /* Sections */
-    section {
-      scroll-margin-top: 90px;
-      margin-top: 36px
-    }
-
-    section h2 {
-      font-size: 20px;
-      margin: 0 0 14px
-    }
-
-    .kvs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px
-    }
-
-    .kv {
-      background: rgba(148, 163, 184, .12);
-      border: 1px solid rgba(148, 163, 184, .2);
-      padding: 8px 12px;
-      border-radius: 12px
-    }
-
-    /* Projects */
-    .projects {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px
-    }
-
-    @media(min-width:800px) {
-      .projects {
-        grid-template-columns: 1fr 1fr
-      }
-    }
-
-    .project {
-      display: flex;
-      flex-direction: column;
-      gap: 12px
-    }
-
-    .project h3 {
-      margin: 0;
-      font-size: 18px
-    }
-
-    .project .stack {
-      color: var(--muted);
-      font-size: 14px
-    }
-
-    .project .bullet {
-      margin: 0;
-      list-style: none;
-      padding: 0
-    }
-
-    .project .bullet li {
-      position: relative;
-      padding-left: 18px;
-      margin: 8px 0;
-      color: var(--muted)
-    }
-
-    .project .bullet li:before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: .6em;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%
-    }
-
-    .project a.cta {
-      align-self: flex-start
-    }
-
-    /* Education */
-    .edu {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: var(--muted)
-    }
-
-    .edu strong {
-      color: var(--text)
-    }
-
-    /* Footer */
-    footer {
-      margin: 48px 0 24px;
-      color: var(--muted);
-      text-align: center
-    }
-
-    /* Small helper */
-    .split {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap
-    }
-
-    .pill {
-      border: 1px solid rgba(148, 163, 184, .25);
-      border-radius: 999px;
-      padding: 6px 10px;
-      color: var(--muted)
-    }
-  </style>
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+
   <!-- NAV -->
   <header class="nav">
     <div class="container nav-inner">
-      <div class="brand">Rishikesh Sharma<span class="dot"></span></div>
-      <nav class="links" aria-label="Primary">
+      <div class="brand">
+        <img src="pp.jpg" alt="Rishikesh Sharma" class="nav-pic">
+        <div class="brand-text">
+          <div class="name">Rishikesh Sharma</div>
+          <div class="role">Web Developer • IoT Engineer</div>
+        </div>
+      </div>
+
+      <nav class="links" role="navigation" aria-label="Primary">
+        <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+        <a href="contact.html" class="contact-cta">Contact</a>
       </nav>
+
+      <button id="nav-toggle" aria-label="Toggle navigation" class="nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
-  <main class="container grid">
-    <!-- HERO LEFT -->
-    <section class="card hero" id="home">
-      <span class="tag">ECE • Embedded • IoT</span>
-      <h1>Building practical, reliable systems at the intersection of <span style="color:var(--accent)">hardware</span>
-        and <span style="color:var(--accent)">software</span>.</h1>
-      <p>B.Tech Electronics and Communication Engineering student at <strong>NIT Sikkim</strong>. I focus on embedded
-        systems, IoT integration, and hardware–software co-design to solve real-world problems.</p>
-      <div class="meta">
-        <a href="https://github.com/Riskerx" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/rishikesh-sharma-620684377/" target="_blank" rel="noreferrer">LinkedIn</a>
-       
-        <!--  <a href="tel:+919382398878">+91 9382399878</a> -->
-        <a href="https://www.overleaf.com/download/project/6894f0be14d964e9f4fe59d3/build/1992f687b3d-e1c948713053e616/output/output.pdf?compileGroup=standard&clsiserverid=clsi-reg-n2d-b-f-bdxp&enable_pdf_caching=true&popupDownload=true" title="Replace with resume link">Resume (PDF)</a>
+  <main>
+
+    <!-- HERO -->
+    <section class="hero-section" id="home">
+      <div class="hero-container container">
+        <div class="hero-left">
+          <div class="photo-wrap">
+            <img src="pp.jpg" alt="Rishikesh Sharma" class="hero-photo">
+            <div class="social-floating">
+              <a href="https://github.com/Riskerx" target="_blank"><i class="fab fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/rishikesh-sharma-620684377/" target="_blank"><i class="fab fa-linkedin"></i></a>
+              <a href="mailto:b230063@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <p class="eyebrow">ECE • Embedded • Web</p>
+          <h1 class="hero-title">I build <span class="accent">modern web apps</span> and reliable embedded systems</h1>
+          <p class="lead">
+            I’m a web developer & IoT engineer (B.Tech ECE, NIT Sikkim). I craft responsive, accessible front-ends with HTML/CSS/JS/React,
+            and integrate hardware platforms (ESP32, STM32) to deliver real-world solutions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn primary">My Projects</a>
+            <a href="resume.pdf" class="btn outline" target="_blank">Download CV</a>
+            <a href="contact.html" class="btn ghost">Contact Me</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- HERO RIGHT -->
-        <!-- ABOUT -->
-    <section class="card" id="about">
-      <h2>About</h2>
-      <p>
-        I enjoy turning ideas into reliable systems. My recent work includes an IoT-based smart energy meter with
-        automated power factor correction and safety protections, plus a front‑end clone project to sharpen UI skills.
-        I’m actively exploring embedded ML and FPGA-based designs.
-      </p>
+    <!-- ABOUT -->
+    <section id="about" class="section container card">
+      <div class="two-col">
+        <div>
+          <h2>About</h2>
+          <p>
+            I specialize in front-end web development (HTML, CSS, JavaScript, React) and have hands-on experience with design systems,
+            REST APIs, and responsive UI. My ECE background gives me a systems mindset — I focus on performance, reliability, and maintainability.
+          </p>
+          <p>
+            Example projects: a responsive Myntra homepage clone, and an IoT Smart Energy Meter (ESP32 + Google Sheets logging).
+            I use Git workflows and deploy projects to Vercel / Netlify.
+          </p>
+          <div class="mini-cta">
+            <a class="btn small" href="#projects">See projects</a>
+            <a class="btn small outline" href="resume.pdf" target="_blank">Download CV</a>
+          </div>
+        </div>
+        <div class="info-cards">
+          <div class="card-sm">
+            <strong>Location</strong>
+            <span>Gangtok, Sikkim</span>
+          </div>
+          <div class="card-sm">
+            <strong>Email</strong>
+            <a href="mailto:b230063@gmail.com">b230063@gmail.com</a>
+          </div>
+          <div class="card-sm">
+            <strong>Availability</strong>
+            <span>Open to internships & web dev roles</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SKILLS -->
-    <section class="card" id="skills">
+    <section id="skills" class="section container">
       <h2>Skills</h2>
-      <div class="split">
-        <div style="flex:1">
-          <strong>Programming</strong>
-          <div class="kvs" style="margin-top:8px">
-            <span class="kv">C</span>
-            <span class="kv">C++</span>
-            <span class="kv">Python</span>
-            <span class="kv">MATLAB</span>
-            <span class="kv">JavaScript</span>
-            <span class="kv">HTML/CSS</span>
+      <div class="skill-grid">
+        <div class="skill-group">
+          <h4>Front-End</h4>
+          <div class="badges">
+            <span class="badge">HTML</span>
+            <span class="badge">CSS</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">React</span>
+            <span class="badge">Tailwind</span>
           </div>
         </div>
-        <div style="flex:1">
-          <strong>Hardware & Platforms</strong>
-          <div class="kvs" style="margin-top:8px">
-            <span class="kv">ESP32</span>
-            <span class="kv">PZEM-004T</span>
-            <span class="kv">Arduino IDE</span>
-            <span class="kv">Vivado (FPGA)</span>
+        <div class="skill-group">
+          <h4>Back-End & APIs</h4>
+          <div class="badges">
+            <span class="badge">Node.js</span>
+            <span class="badge">Express</span>
+            <span class="badge">Google Sheets API</span>
+            <span class="badge">REST</span>
           </div>
         </div>
-      </div>
-      <div class="split" style="margin-top:12px">
-        <div style="flex:1">
-          <strong>Tools</strong>
-          <div class="kvs" style="margin-top:8px">
-            <span class="kv">Git</span>
-            <span class="kv">GitHub</span>
-            <span class="kv">Blynk IoT</span>
-            <span class="kv">Google Sheets API</span>
-            <span class="kv">Tailwind CSS</span>
-            <span class="kv">React (Basics)</span>
+        <div class="skill-group">
+          <h4>Embedded & Hardware</h4>
+          <div class="badges">
+            <span class="badge">ESP32</span>
+            <span class="badge">Arduino</span>
+            <span class="badge">Vivado</span>
+            <span class="badge">UART / I2C</span>
           </div>
         </div>
-        <div style="flex:1">
-          <strong>Core Competencies</strong>
-          <div class="kvs" style="margin-top:8px">
-            <span class="kv">Embedded Systems</span>
-            <span class="kv">IoT Integration</span>
-            <span class="kv">Sensor Interfacing (UART/I2C)</span>
-            <span class="kv">Power Factor Optimization</span>
-            <span class="kv">Circuit Design</span>
+        <div class="skill-group">
+          <h4>Tools</h4>
+          <div class="badges">
+            <span class="badge">Git</span>
+            <span class="badge">Github</span>
+            <span class="badge">VS Code</span>
+            <span class="badge">Figma</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section class="card" id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <!-- Project 1 -->
-        <article class="project">
-          <h3>Smart Energy Saving Meter with IoT</h3>
-          <div class="stack">ESP32, PZEM-004T, Blynk IoT, Google Sheets API, Arduino IDE</div>
-          <ul class="bullet">
-            <li>Built a real-time energy monitor measuring voltage, current, power, energy, and power factor.</li>
-            <li>Added automated power factor correction via relay‑controlled capacitors and safety protections.</li>
-            <li>Implemented cloud logging & remote monitoring with Blynk and Sheets API.</li>
-          </ul>
-          <a class="btn cta" href="#" title="Add GitHub repo link here">View Code</a>
-        </article>
-        <!-- Project 2 -->
-        <article class="project">
-          <h3>Myntra Clone</h3>
-          <div class="stack">HTML, CSS</div>
-          <ul class="bullet">
-            <li>Responsive single‑page replica of the Myntra homepage with navigation, product grid and banners.</li>
-            <li>Practiced semantic HTML, layout systems, and accessibility‑friendly components.</li>
-          </ul>
-          <a class="btn cta" href="https://project-clone-myntra.vercel.app/" target="_blank" rel="noreferrer">Live
-            Demo</a>
+    <section id="projects" class="section container card">
+      <h2>Selected Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <img src="Screenshot_100.jpg" alt="Smart Energy Meter project preview" class="project-thumb">
+          <div class="project-body">
+            <h3>Smart Energy Meter with IoT</h3>
+            <p class="stack">ESP32 • PZEM-004T • Blynk • Google Sheets</p>
+            <ul>
+              <li>Real-time monitoring of voltage, current, power & power factor.</li>
+              <li>Automated power-factor correction and remote logging.</li>
+            </ul>
+            <div class="proj-actions">
+              <!-- <a href="#" class="btn small primary">View Code</a> -->
+              <a href="https://drive.google.com/file/d/1iREyCIvprlYGltlbbBYzCzw8Yi2qM9vE/view?usp=sharing" class="btn small outline">Read More</a>
+            </div>
+          </div>
+        </article>  
+
+        <article class="project-card">
+          <img src="Screenshot_101.jpg" alt="Myntra clone preview" class="project-thumb">
+          <div class="project-body">
+            <h3>Myntra Clone (Responsive)</h3>
+            <p class="stack">HTML • CSS • JS</p>
+            <ul>
+              <li>Responsive single-page homepage replica with accessible nav and product grid.</li>
+              <li>Practiced layout systems and component structure.</li>
+            </ul>
+            <div class="proj-actions">
+              <a href="https://project-clone-myntra.vercel.app/" target="_blank" class="btn small primary">visit</a>
+              <!-- <a href="#" class="btn small outline">View Code</a> -->
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
     <!-- EDUCATION -->
-    <section class="card" id="education">
+    <section id="education" class="section container">
       <h2>Education</h2>
-      <div class="edu">
-        <strong>B.Tech, Electronics and Communication Engineering</strong>
-        <div>National Institute of Technology Sikkim, Ravangla — Sept 2023 – Present</div>
-        <div>CGPA: 7.38 (up to 4th Semester)</div>
+      <div class="edu-card card">
+        <strong>B.Tech — Electronics & Communication Engineering</strong>
+        <div>National Institute of Technology Sikkim — Sept 2023 – Present</div>
+        <div>CGPA: 7.38 (up to 4th Sem)</div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="card" id="contact">
-      <h2>Contact</h2>
-      <p>Open to internships and project collaborations in embedded systems, IoT and hardware–software integration.</p>
-      <div class="split">
-        <a class="btn" href="mailto:b230063@gmail.com">Email: b230063@gmail.com</a>
-        <a class="pill" href="tel:+919382398878">Call: +91 9382399878</a>
-        <span class="pill">Gangtok, Sikkim</span>
-      </div>
-    </section>
   </main>
 
-  <footer class="container">
-    © <span id="y"></span> Rishikesh Sharma • Built with HTML & CSS
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h4>Rishikesh Sharma</h4>
+        <p>Web Developer • IoT Engineer</p>
+        <p><a href="mailto:b230063@gmail.com">b230063@gmail.com</a> · <a href="tel:+919382398878">+91 93823 99878</a></p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="map-small">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.665249365427!2d88.6139!3d27.2985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e6a4d96df8b1a5%3A0x8e4c79977f5b1e9a!2sGangtok%2C%20Sikkim!5e0!3m2!1sen!2sin!4v1694365600000!5m2!1sen!2sin"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <small>© <span id="y"></span> Rishikesh Sharma • Built with HTML & CSS</small>
+    </div>
   </footer>
 
+  <!-- Scripts -->
   <script>
-    // Set year
+    // auto year
     document.getElementById('y').textContent = new Date().getFullYear();
+
+    // mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const links = document.querySelector('.links');
+    navToggle.addEventListener('click', ()=> links.classList.toggle('open'));
+
+    // smooth scrolling for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
   </script>
 </body>
-
 </html>
